@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma carte Leaflet locale</title>
+
+  <link rel="stylesheet" href="leaflet.css">
+  
+ <style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  #map {
+    height: 500px;      /* Hauteur fixe de la carte */
+    width: 80%;         /* Largeur à 80% de la page */
+    margin: 20px auto;  /* Centre la carte horizontalement et ajoute un peu d’espace en haut */
+    border: 2px solid #333;  /* Optionnel : contour pour mieux voir la carte */
+    border-radius: 8px;      /* Optionnel : coins arrondis */
+  }
+</style>
+
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="leaflet.js"></script>
+
+  <script>
+    var map = L.map('map').setView([33.9764, -6.8668], 17);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+   L.marker([33.9764, -6.8668]).addTo(map)
+    .bindPopup('TOPO')
+    .openPopup();
+
+    // Coordonnées du polygone
+// Premier polygone
+var latlngs1 = [[33.9765, -6.8670],[33.9766, -6.8669],[33.9765, -6.8668],[33.9764, -6.8669]];
+
+var polygon1 = L.polygon(latlngs1, { 
+  color: 'red', 
+  fillColor: 'red',
+  fillOpacity: 0.5
+}).addTo(map);
+
+polygon1.bindPopup("topo");
+
+// Deuxième polygone
+var latlngs2 = [[33.9731, -6.8662],[33.9740, -6.8655],[33.9737, -6.8648],[33.9728, -6.8657]];
+
+var polygon2 = L.polygon(latlngs2, { 
+  color: 'blue', 
+  fillColor: 'blue',
+  fillOpacity: 0.5
+}).addTo(map);
+
+polygon2.bindPopup("Terrain foot !");
+
+// Ajuster la carte pour voir les deux polygones
+var group = L.featureGroup([polygon1, polygon2]);
+map.fitBounds(group.getBounds());
+
+// troisième polygone
+var latlngs2 = [[33.9726, -6.86685],[33.9729, -6.86657],[33.9728, -6.86639],[33.9725, -6.86669]];
+
+var polygon2 = L.polygon(latlngs2, { 
+  color: 'green', 
+  fillColor: 'green',
+  fillOpacity: 0.5
+}).addTo(map);
+
+polygon2.bindPopup("Terrain foot !");
+
+// Ajuster la carte pour voir les deux polygones
+var group = L.featureGroup([polygon1, polygon2]);
+map.fitBounds(group.getBounds());
+
+
+
+// Coordonnées de la ligne
+var lineCoords = [[33.9721, -6.8675],[33.9727, -6.8670],[33.9729, -6.8666],[33.9733, -6.8662]];
+
+// Création de la ligne
+var polyline = L.polyline(lineCoords, {
+  color: 'green',   // couleur de la ligne
+  weight: 4,        // épaisseur
+  dashArray: '5, 5',// optionnel : tirets
+  opacity: 0.7      // transparence
+}).addTo(map);
+
+// Ajouter un popup à la ligne
+polyline.bindPopup("Voici ma ligne !");
+
+// Ajuster la carte pour voir la ligne (optionnel)
+map.fitBounds(polyline.getBounds());
+
+
+  </script>
+</body>
+</html>
